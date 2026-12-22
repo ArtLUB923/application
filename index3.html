@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Заявка</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #1e293b;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --label: #cbd5e1;
+    --border: #334155;
+    --field-bg: #0f172a;
+    --focus: #38bdf8;
+    --invalid: #f87171;
+    --btn: #0ea5e9;
+    --btn-hover: #38bdf8;
+    --btn-text: #0f172a;
+    --error-bg: #451a1a;
+    --error-text: #fca5a5;
+    --ok-bg: #14532d;
+    --ok-text: #86efac;
+    --hint: #64748b;
+    --switch-bg: #334155;
+    --switch-knob: #e2e8f0;
+  }
+
+  [data-theme="light"] {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --label: #334155;
+    --border: #cbd5e1;
+    --field-bg: #ffffff;
+    --focus: #0ea5e9;
+    --invalid: #dc2626;
+    --btn: #0ea5e9;
+    --btn-hover: #0369a1;
+    --btn-text: #ffffff;
+    --error-bg: #fee2e2;
+    --error-text: #b91c1c;
+    --ok-bg: #dcfce7;
+    --ok-text: #166534;
+    --hint: #94a3b8;
+    --switch-bg: #cbd5e1;
+    --switch-knob: #0f172a;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+  }
+  .card {
+    width: 360px;
+    padding: 32px 28px;
+    background: var(--card);
+    border-radius: 16px;
+    box-shadow: 0 24px 60px rgba(0,0,0,.45);
+  }
+  .theme-row {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    margin-bottom: 20px;
+  }
+  .switch {
+    position: relative;
+    width: 44px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+  .switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+  .slider {
+    position: absolute;
+    inset: 0;
+    background: var(--switch-bg);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background .15s;
+  }
+  .slider::before {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    left: 3px;
+    bottom: 3px;
+    background: var(--switch-knob);
+    border-radius: 50%;
+    transition: transform .15s;
+  }
+  .switch input:checked + .slider { background: #0ea5e9; }
+  .switch input:checked + .slider::before { transform: translateX(20px); }
+
+  h1 { margin: 0 0 4px; font-size: 24px; color: var(--text); }
+  .sub { margin: 0 0 24px; font-size: 14px; color: var(--muted); }
+  label { display: block; font-size: 13px; color: var(--label); margin-bottom: 6px; }
+  input[type="text"], input[type="tel"], input[type="email"] {
+    width: 100%;
+    padding: 11px 12px;
+    margin-bottom: 4px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--field-bg);
+    color: var(--text);
+    font-size: 15px;
+    outline: none;
+    transition: border-color .15s;
+  }
+  input:focus { border-color: var(--focus); }
+  input.invalid { border-color: var(--invalid); }
+  .hint { font-size: 12px; color: var(--hint); margin: 0 0 16px; }
+  button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: var(--btn);
+    color: var(--btn-text);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background .15s;
+  }
+  button:hover { background: var(--btn-hover); }
+  .status {
+    margin-top: 18px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.4;
+    display: none;
+  }
+  .status.error { display: block; background: var(--error-bg); color: var(--error-text); }
+  .status.ok { display: block; background: var(--ok-bg); color: var(--ok-text); }
+</style>
+</head>
+<body>
+  <main class="card">
+    <div class="theme-row">
+      <label class="switch">
+        <input type="checkbox" id="themeToggle" aria-label="Светлая тема">
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <h1>Заявка</h1>
+    <p class="sub">Оставьте контакты — свяжемся в течение дня</p>
+
+    <form id="form" novalidate>
+      <label for="name">Имя</label>
+      <input id="name" name="name" type="text" autocomplete="given-name"
+             placeholder="Анна"
+             pattern="^[А-ЯЁA-Z][а-яёa-zА-ЯЁA-Z ]*$"
+             title="Имя с большой буквы, только буквы и пробелы — без цифр и знаков">
+      <p class="hint">С большой буквы. Только буквы и пробелы: без цифр, = - + % и любых знаков.</p>
+
+      <label for="email">Электронная почта</label>
+      <input id="email" name="email" type="email" autocomplete="email"
+             placeholder="anna@example.com"
+             pattern="^[^\s@]+@[^\s@]+\.[^\s@]{2,}$"
+             title="Формат: имя@домен.зона (например, anna@example.com)">
+      <p class="hint">Формат: anna@example.com</p>
+
+      <label for="phone">Телефон</label>
+      <input id="phone" name="phone" type="tel" autocomplete="tel"
+             placeholder="+7(888)-888-88-88"
+             pattern="^\+7$\d{3}$-\d{3}-\d{2}-\d{2}$"
+             title="Формат: +7(888)-888-88-88, только цифры">
+      <p class="hint">Формат: +7(888)-888-88-88. Буквы и пробелы не принимаются.</p>
+
+      <button type="submit">Отправить</button>
+    </form>
+
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+  </main>
+
+<script>
+(function () {
+  var form = document.getElementById('form');
+  var nameEl = document.getElementById('name');
+  var emailEl = document.getElementById('email');
+  var phoneEl = document.getElementById('phone');
+  var statusEl = document.getElementById('status');
+  var toggle = document.getElementById('themeToggle');
+
+  var NAME_RE = /^[А-ЯЁA-Z][а-яёa-zА-ЯЁA-Z ]*$/;
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  var PHONE_RE = /^\+7$\d{3}$-\d{3}-\d{2}-\d{2}$/;
+
+  var saved = localStorage.getItem('theme');
+  if (saved === 'light') {
+    document.documentElement.setAttribute('data-theme', 'light');
+    toggle.checked = true;
+  } else if (saved === 'dark') {
+    document.documentElement.removeAttribute('data-theme');
+    toggle.checked = false;
+  } else if (window.matchMedia('(prefers-color-scheme: light)').matches) {
+    document.documentElement.setAttribute('data-theme', 'light');
+    toggle.checked = true;
+  }
+
+  toggle.addEventListener('change', function () {
+    if (toggle.checked) {
+      document.documentElement.setAttribute('data-theme', 'light');
+      localStorage.setItem('theme', 'light');
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+      localStorage.setItem('theme', 'dark');
+    }
+  });
+
+  function setStatus(text, kind) {
+    statusEl.textContent = text;
+    statusEl.className = 'status ' + (kind || '');
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    nameEl.classList.remove('invalid');
+    emailEl.classList.remove('invalid');
+    phoneEl.classList.remove('invalid');
+
+    var name = nameEl.value.trim();
+    var email = emailEl.value.trim();
+    var phone = phoneEl.value.trim();
+
+    if (!name || !email || !phone) {
+      setStatus('Заполнить поля', 'error');
+      if (!name) nameEl.classList.add('invalid');
+      if (!email) emailEl.classList.add('invalid');
+      if (!phone) phoneEl.classList.add('invalid');
+      return;
+    }
+
+    if (!NAME_RE.test(name)) {
+      setStatus('Имя — с большой буквы, только буквы и пробелы, без цифр и знаков', 'error');
+      nameEl.classList.add('invalid');
+      return;
+    }
+
+    if (!EMAIL_RE.test(email)) {
+      setStatus('Почта — формат anna@example.com', 'error');
+      emailEl.classList.add('invalid');
+      return;
+    }
+
+    if (!PHONE_RE.test(phone)) {
+      setStatus('Телефон — строго +7(888)-888-88-88, без букв', 'error');
+      phoneEl.classList.add('invalid');
+      return;
+    }
+
+    setStatus('Заявка принята', 'ok');
+    nameEl.value = '';
+    emailEl.value = '';
+    phoneEl.value = '';
+    nameEl.classList.remove('invalid');
+    emailEl.classList.remove('invalid');
+    phoneEl.classList.remove('invalid');
+  });
+
+  [nameEl, emailEl, phoneEl].forEach(function (el) {
+    el.addEventListener('input', function () {
+      el.classList.remove('invalid');
+      if (statusEl.classList.contains('error')) statusEl.style.display = 'none';
+    });
+  });
+})();
+</script>
+</body>
+</html>
